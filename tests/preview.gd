@@ -110,6 +110,8 @@ func run_mode(value: String) -> void:
 	game.set_process(false)
 	root.grab_focus()
 	await create_timer(0.2).timeout
+	await pointer(game.cover.more.get_global_rect().get_center())
+	await process_frame
 	var mode_button: Button = game.advanced_button if value == "advanced" else game.normal_button
 	await pointer(mode_button.get_global_rect().get_center())
 	check(game.mode == value and mode_button.button_pressed, "Actual mode selector GUI action")
@@ -151,6 +153,8 @@ func run_mode(value: String) -> void:
 	check(game.phase == game.Phase.RESULTS and game.latest.total == 40, "Rendered session completes")
 	check(game.latest.mode == value and game.latest.hits == 12 and game.latest.accuracy == 100, "Rendered mode-specific scoring")
 	await capture("results")
+	await pointer(game.cover.more.get_global_rect().get_center())
+	await process_frame
 	game._show_history()
 	check(game.history_mode == value, "History opens current mode only")
 	await process_frame

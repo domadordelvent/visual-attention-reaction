@@ -1,12 +1,31 @@
 # Visual Attention & Reaction
 
-An offline cognitive practice application built with **Godot 4.7.2** and **GDScript**. Practice sustained visual attention, recognize changing shape-and-color targets, and review response accuracy and reaction times across sessions.
+**v1.0.0 · Godot 4.7.2 · GDScript · MIT**
 
-**This application is intended for cognitive practice. It is not a medical diagnostic tool or a standardized clinical assessment.**
+Respond to target shapes and colors in four blocks of ten stimuli. The progress bar separates blocks while the central field stays clear.
 
-![Visual Attention & Reaction gameplay showing a geometric stimulus and session progress](screenshots/gameplay.png)
+| Start screen | Exercise |
+| --- | --- |
+| ![Visual Attention & Reaction start screen](screenshots/cover.png) | ![Visual Attention & Reaction exercise](screenshots/exercise.png) |
 
-[Watch the YouTube demonstration](https://youtu.be/2i85IxDUKD8)
+This exercise is part of a modular cognitive training platform. It runs independently and integrates with [Cognitive Games for Odoo 18](https://github.com/domadordelvent/odoo-cognitive-games). It is not a clinical diagnostic instrument. No claim of clinical efficacy is made.
+
+## Quick start
+
+Import `project.godot` in Godot 4.7.2 and press **F5**. For a fresh checkout from a terminal, run the following commands in the repository root.
+
+```sh
+godot --headless --editor --import
+godot --path .
+```
+
+## Odoo integration
+
+Open **Cognitive Games → Play** in [18.0.8.0.0](https://github.com/domadordelvent/odoo-cognitive-games/releases/tag/18.0.8.0.0). The bundled Web export queues completed sessions for the signed-in user. **Results** retains the original JSON and **Statistics** supports longitudinal review. Retries reuse the session ID to prevent duplicates.
+
+![Visual Attention & Reaction running in Odoo](screenshots/odoo.png)
+
+Desktop sessions are written to `user://cognitive-results/visual-attention-reaction/`. Set `COGNITIVE_RESULTS_DIR` to change the parent directory.
 
 ## Features
 
@@ -111,54 +130,6 @@ godot --display-driver headless --audio-driver PulseAudio --path . --script test
 
 The rendered suite requires a graphical display and should run sequentially with other GUI tests because changing focus ends an active test. It covers both complete four-block modes and windows at **360×480, 800×900 and 1280×720**. The audio suite uses the real system mixer and captures only the application’s UI audio bus. It does not record a microphone or modify system volume. Automated sessions write isolated temporary history files under `/tmp`, not personal session history.
 
-The screenshot above is captured directly from the running Godot application by the rendered integration suite. The suite accelerates deadlines for verification; it does not replace the application renderer or fabricate the displayed interface. To regenerate the published image after a successful rendered test:
-
-```sh
-mkdir -p screenshots
-cp /tmp/visual-attention-normal-session.png screenshots/gameplay.png
-```
-
-See [TEST_RESULTS.md](TEST_RESULTS.md) for the final verification results and limitations.
-
-## Project structure
-
-| File | Purpose |
-| --- | --- |
-| `project.godot`, `main.tscn`, `main.gd` | Application configuration, responsive interface and session state machine. |
-| `targets.gd`, `stimuli.gd`, `figure.gd` | Mode definitions, randomized scheduling and programmatic geometry. |
-| `responses.gd`, `statistics.gd` | First-response timestamps, classification and result calculations. |
-| `history.gd` | Validated local history and mode filtering. |
-| `visuals.gd` | Shared application theme and button styling. |
-| `menu_audio.gd`, `default_bus_layout.tres` | Generated PCM interface cues and UI audio routing. |
-| `tests/` | Automated verification and real gameplay screenshot capture. |
-
-## Optional web export
-
-The included Web preset uses Compatibility rendering with threads and extensions disabled. Install the matching **Godot 4.7.2 export templates**, then:
-
-```sh
-mkdir -p build/web
-godot --headless --path . --export-release Web build/web/index.html
-```
-
-Serve the export over HTTP. Browser storage settings affect history persistence, and audio playback requires an initial user interaction. Web export is not part of the verified desktop release; no prebuilt binary is included.
-
-## Odoo Integration
-
-Play inside [Cognitive Games for Odoo 18 Community](https://github.com/domadordelvent/odoo-cognitive-games) from **Cognitive Games → Play**. Completed sessions sync to the signed-in account and appear in **Results** and **Statistics**.
-
-![Game running inside Cognitive Games Play](screenshots/odoo/play.png)
-
-*Play shows the original game running inside Odoo 18 Community.*
-
-![Odoo Results showing fictional game sessions](screenshots/odoo/results.png)
-
-*Results lists fictional sessions and the metrics recorded by the game.*
-
-![Odoo Statistics showing average accuracy and reaction time over time](screenshots/odoo/statistics.png)
-
-*Statistics shows the native charts for average accuracy and reaction time side by side.*
-
 ## License
 
-Released under the [MIT License](LICENSE).
+The game is released under the [MIT License](LICENSE). DejaVu Sans retains its [font license](presentation/LICENSE.txt). See the [Godot license and third-party notices](https://godotengine.org/license/).

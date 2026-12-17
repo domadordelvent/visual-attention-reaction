@@ -15,6 +15,7 @@ static func box(fill: String, border: String) -> StyleBoxFlat:
 
 static func apply(control: Control) -> void:
 	var theme := Theme.new()
+	theme.default_font = preload("res://presentation/DejaVuSans.ttf")
 	theme.default_font_size = 18
 	theme.set_color("font_color", "Label", Color("e4ebf3"))
 	for state in ["normal", "hover", "pressed", "disabled"]:
